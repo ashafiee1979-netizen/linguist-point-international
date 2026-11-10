@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { Phone, Mail, X, Menu } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
 
 interface HeaderProps {
-  onOpenOrder: () => void;
+  onOpenOrder?: () => void;
 }
 
 const NAV_LINKS = [
@@ -20,6 +21,14 @@ const NAV_LINKS = [
 export const Header: React.FC<HeaderProps> = ({ onOpenOrder }) => {
   const [showBanner, setShowBanner] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const orderCtx = useOrderModalOptional();
+  const handleStartOrder = () => {
+    if (onOpenOrder) {
+      onOpenOrder();
+    } else {
+      orderCtx?.openOrder();
+    }
+  };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setIsMenuOpen(false);
@@ -136,7 +145,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenOrder }) => {
 
           <div className="flex items-center gap-2">
             <button
-              onClick={onOpenOrder}
+              onClick={handleStartOrder}
               className="bg-[#173d40] hover:bg-[#123032] text-white font-bold px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap"
             >
               Start Order

@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 import type { OrderDraft, OrderResponse } from "@/lib/order";
 import { Select } from "@/components/ui/Select";
 import { inputClass, labelClass } from "@/lib/ui";
+import { trackBeginCheckout, trackOrderSubmitted } from "@/lib/analytics";
 
 interface OrderModalProps {
   isOpen: boolean;
@@ -62,19 +63,46 @@ export const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose, initial
   // or the confirmation of the previous one.
   useEffect(() => {
     if (!isOpen) return;
-    setServiceType(initialData?.serviceType ?? "certified");
-    setSourceLang(initialData?.sourceLang || "Spanish");
-    setTargetLang(initialData?.targetLang || "English");
-    setPages(initialData?.pageCount ?? 1);
-    setWords(initialData?.wordCount ?? 250);
-    setIsRush(initialData?.isRush ?? false);
-    setIsNotarized(initialData?.isNotarized ?? false);
-    setIsHardCopy(initialData?.isHardCopy ?? false);
+    const nextService = initialData?.serviceType ?? "certified";
+    const nextSource = initialData?.sourceLang || "Spanish";
+    const nextTarget = initialData?.targetLang || "English";
+    const nextPages = initialData?.pageCount ?? 1;
+    const nextWords = initialData?.wordCount ?? 250;
+    const nextRush = initialData?.isRush ?? false;
+    const nextNotarized = initialData?.isNotarized ?? false;
+    const nextHardCopy = initialData?.isHardCopy ?? false;
+
+    setServiceType(nextService);
+    setSourceLang(nextSource);
+    setTargetLang(nextTarget);
+    setPages(nextPages);
+    setWords(nextWords);
+    setIsRush(nextRush);
+    setIsNotarized(nextNotarized);
+    setIsHardCopy(nextHardCopy);
     setUploadedFiles([]);
     setSubmitError(null);
     setFileError(null);
     setConfirmation(null);
     closeButtonRef.current?.focus();
+
+    const quote =
+      initialData?.totalAmount ??
+      calculatePrice({
+        serviceType: nextService,
+        pageCount: nextPages,
+        wordCount: nextWords,
+        isRush12Hour: nextRush,
+        isNotarized: nextNotarized,
+        isHardCopyMail: nextHardCopy,
+      }).totalAmount;
+
+    trackBeginCheckout({
+      value: quote,
+      serviceType: nextService,
+      sourceLanguage: nextSource,
+      targetLanguage: nextTarget,
+    });
   }, [isOpen, initialData]);
 
   // Lock the page behind the overlay while it is open.
@@ -186,6 +214,14 @@ export const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose, initial
       if (!response.ok || !result.success || !result.order) {
         throw new Error(result.error || "We could not record your order.");
       }
+
+      trackOrderSubmitted({
+        orderNumber: result.order.orderNumber,
+        value: result.order.totalAmount ?? price.totalAmount,
+        serviceType,
+        sourceLanguage: sourceLang,
+        targetLanguage: targetLang,
+      });
 
       setConfirmation({
         orderNumber: result.order.orderNumber,

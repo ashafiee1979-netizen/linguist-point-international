@@ -18,6 +18,10 @@ console.log("\n1. Page Routes and Files:");
 const appDir = path.join(process.cwd(), "app");
 assert(fs.existsSync(path.join(appDir, "page.tsx")), "Homepage app/page.tsx exists");
 assert(fs.existsSync(path.join(appDir, "reviews", "page.tsx")), "Reviews page app/reviews/page.tsx exists");
+assert(fs.existsSync(path.join(appDir, "uscis-certified-translation", "page.tsx")), "USCIS landing page exists");
+assert(fs.existsSync(path.join(appDir, "wes-academic-translation", "page.tsx")), "WES landing page exists");
+assert(fs.existsSync(path.join(appDir, "immigration-law-firms", "page.tsx")), "Immigration law firms landing page exists");
+assert(fs.existsSync(path.join(appDir, "languages", "[slug]", "page.tsx")), "Dynamic language landing page exists");
 assert(fs.existsSync(path.join(appDir, "layout.tsx")), "Root layout app/layout.tsx exists");
 assert(fs.existsSync(path.join(appDir, "sitemap.ts")), "Sitemap generator app/sitemap.ts exists");
 assert(fs.existsSync(path.join(process.cwd(), "public", "robots.txt")), "robots.txt exists in public directory");
@@ -114,11 +118,21 @@ assert(orderModalContent.includes("safe-area-inset-bottom"), "OrderModal include
 const uiContent = fs.readFileSync(path.join(process.cwd(), "lib", "ui.ts"), "utf8");
 assert(uiContent.includes("text-base sm:text-sm"), "Form inputs use text-base on mobile to prevent iOS Safari auto-zoom");
 
-// 6. Verify Sitemap Contains Both Homepage and Reviews Page
-console.log("\n6. Sitemap Indexing Check:");
+// 6. Verify Sitemap & SEO Schema Integrity
+console.log("\n6. Sitemap & SEO Schema Check:");
 const sitemapContent = fs.readFileSync(path.join(appDir, "sitemap.ts"), "utf8");
 assert(sitemapContent.includes("url: baseUrl"), "Sitemap includes root domain");
 assert(sitemapContent.includes("url: `${baseUrl}/reviews`"), "Sitemap includes /reviews page");
+assert(sitemapContent.includes("/uscis-certified-translation"), "Sitemap includes USCIS landing page");
+assert(sitemapContent.includes("/wes-academic-translation"), "Sitemap includes WES landing page");
+assert(sitemapContent.includes("/immigration-law-firms"), "Sitemap includes Immigration Law Firms page");
+assert(sitemapContent.includes("/languages/${lang.slug}"), "Sitemap includes language corridor pages");
+
+const schemaContent = fs.readFileSync(path.join(process.cwd(), "lib", "schema.ts"), "utf8");
+assert(!schemaContent.includes("AggregateRating"), "JSON-LD does NOT emit AggregateRating on sample reviews");
+
+const homePageContent = fs.readFileSync(path.join(appDir, "page.tsx"), "utf8");
+assert(!homePageContent.startsWith('"use client"'), "Homepage app/page.tsx is an SSR Server Component");
 
 console.log("\n==========================================");
 console.log("  ALL AUDIT CHECKS PASSED SUCCESSFULLY!");

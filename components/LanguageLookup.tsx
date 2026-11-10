@@ -1,15 +1,18 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Search, CheckCircle2, Info, ArrowRight, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { inputClass } from "@/lib/ui";
 import { searchLanguages, resolveExact } from "@/lib/language-search";
 import { SectionHeading, SECTION_PADDING } from "@/components/ui/SectionHeading";
 import type { OrderDraft } from "@/lib/order";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
+import { LANGUAGE_LANDINGS } from "@/lib/language-landings";
 
 interface LanguageLookupProps {
-  onOpenOrder: (draft?: Partial<OrderDraft>) => void;
+  onOpenOrder?: (draft?: Partial<OrderDraft>) => void;
   onSelectLanguage?: (sourceLang: string, targetLang?: string) => void;
 }
 
@@ -29,6 +32,7 @@ const POPULAR_LANGUAGES = [
 ];
 
 export const LanguageLookup: React.FC<LanguageLookupProps> = ({ onOpenOrder, onSelectLanguage }) => {
+  const orderCtx = useOrderModalOptional();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -49,7 +53,9 @@ export const LanguageLookup: React.FC<LanguageLookupProps> = ({ onOpenOrder, onS
   const handleRouteLanguage = (source: string, target = "English") => {
     if (onSelectLanguage) {
       onSelectLanguage(source, target);
-    } else {
+    } else if (orderCtx) {
+      orderCtx.selectLanguage(source, target);
+    } else if (onOpenOrder) {
       onOpenOrder({ sourceLang: source, targetLang: target });
     }
   };
@@ -278,6 +284,21 @@ export const LanguageLookup: React.FC<LanguageLookupProps> = ({ onOpenOrder, onS
                   </button>
                 ))}
               </div>
+            </div>
+
+            <div className="mt-4 pt-3.5 border-t border-slate-200/70 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs">
+              <span className="font-bold text-slate-600 uppercase tracking-wider text-[11px]">
+                Language Requirements &amp; Guides:
+              </span>
+              {LANGUAGE_LANDINGS.map((lang) => (
+                <Link
+                  key={lang.slug}
+                  href={`/languages/${lang.slug}`}
+                  className="font-semibold text-[#173d40] hover:text-[#f59e0b] underline underline-offset-2 transition-colors"
+                >
+                  {lang.shortName}
+                </Link>
+              ))}
             </div>
           </div>
         </div>

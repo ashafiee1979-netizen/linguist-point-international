@@ -1,47 +1,64 @@
 "use client";
 
 import React from "react";
-import { Landmark, Scale, GraduationCap } from "lucide-react";
+import Link from "next/link";
+import { Landmark, Scale, GraduationCap, ArrowRight } from "lucide-react";
 import { IconTile } from "@/components/ui/IconTile";
 import {
   SectionHeading,
   SECTION_PADDING,
   SECTION_FOOTNOTE_GAP,
 } from "@/components/ui/SectionHeading";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
 
 interface IndustriesSectionProps {
-  onOpenOrder: () => void;
+  onOpenOrder?: () => void;
 }
 
 const INDUSTRIES = [
   {
     icon: Landmark,
-    title: "Immigration & USCIS",
-    body: "Certified translations format-matched to satisfy USCIS, NVC, consular, and adjustment of status petitions.",
-    documents: ["Birth Certificate", "Marriage License", "Asylum Declaration", "Police Clearance"],
+    title: "Immigration, USCIS & Law Firms",
+    body: "8 CFR § 103.2(b)(3) certified translations format-matched for USCIS I-485, N-400, I-130, NVC consular filings, asylum packets, and urgent RFE response translation.",
+    documents: ["Birth Certificate", "Marriage License", "RFE Packets", "Police Clearance"],
+    href: "/uscis-certified-translation",
+    linkLabel: "USCIS Certified Translation Guide",
   },
   {
     icon: Scale,
-    title: "Legal & Court Proceedings",
-    body: "Court-admissible translations prepared for international litigation, arbitrations, and contractual disputes.",
-    documents: ["Court Pleadings", "Commercial Contracts", "Depositions", "Power of Attorney"],
+    title: "Immigration Law Firms & Legal Courts",
+    body: "Court-admissible translations, litigation exhibits, and VRI & OPI interpretation access via our institutional partner network for immigration attorneys and legal counsel.",
+    documents: ["Court Pleadings", "Commercial Contracts", "Net-30 Partner Tiers", "Power of Attorney"],
+    href: "/immigration-law-firms",
+    linkLabel: "Immigration Law Firm Partnerships",
   },
   {
     icon: GraduationCap,
-    title: "Academic & University Admissions",
-    body: "Rigorous format-matched translations approved by WES, ECE, universities, and professional licensing boards.",
-    documents: ["Transcripts", "Diplomas & Degrees", "Course Syllabus", "Letters of Reference"],
+    title: "Academic, WES & ECE Evaluations",
+    body: "Rigorous format-matched transcript and diploma translations approved by WES, ECE, all NACES evaluators, U.S. universities, and state licensing boards.",
+    documents: ["Transcripts", "Diplomas & Degrees", "Course Syllabus", "Medical Licenses"],
+    href: "/wes-academic-translation",
+    linkLabel: "WES Academic Translation Guide",
   },
 ];
 
 export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onOpenOrder }) => {
+  const orderCtx = useOrderModalOptional();
+  const handleStartOrder = () => {
+    if (onOpenOrder) {
+      onOpenOrder();
+    } else {
+      orderCtx?.openOrder();
+    }
+  };
+
   return (
     <section className={`${SECTION_PADDING} bg-slate-50 border-b border-slate-200`} id="industries">
       <div className="max-w-7xl mx-auto px-4">
         <SectionHeading
           eyebrow="Accredited Subject-Matter Linguists"
           title="Specialized Solutions for Regulated Sectors"
-          description="Our translators possess deep sector expertise in legal codes, clinical trials, academic credentials, and immigration regulations."
+          description="Our translators possess deep sector expertise in legal codes, clinical records, academic credentials, and USCIS immigration filings."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
@@ -65,6 +82,13 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onOpenOrde
                     </li>
                   ))}
                 </ul>
+                <Link
+                  href={industry.href}
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-[#173d40] hover:text-[#f59e0b] transition-colors"
+                >
+                  <span>{industry.linkLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             );
           })}
@@ -74,7 +98,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ onOpenOrde
           <p className="text-sm sm:text-base text-slate-600">
             Need specialized sector translation for immigration, courts, or university admissions?{" "}
             <button
-              onClick={onOpenOrder}
+              onClick={handleStartOrder}
               className="font-extrabold text-[#173d40] underline underline-offset-4 hover:text-[#f59e0b] transition-colors"
             >
               Start Order

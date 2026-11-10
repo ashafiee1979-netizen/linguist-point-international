@@ -7,6 +7,7 @@ import { IconTile } from "@/components/ui/IconTile";
 import { Select } from "@/components/ui/Select";
 import { inputClass, labelClass, textareaClass } from "@/lib/ui";
 import { SECTION_PADDING } from "@/components/ui/SectionHeading";
+import { trackRfpSubmitted } from "@/lib/analytics";
 
 const BENEFITS = [
   { icon: Percent, title: "Volume Discounts", body: "Save up to 30% on high-volume projects" },
@@ -68,6 +69,12 @@ export const EnterpriseProposal: React.FC = () => {
         throw new Error(result.error || "We could not record your request.");
       }
 
+      trackRfpSubmitted({
+        referenceNumber: result.inquiry.referenceNumber,
+        volumeScope,
+        targetLanguages,
+      });
+
       setReference(result.inquiry.referenceNumber);
     } catch (err) {
       setError(
@@ -95,7 +102,7 @@ export const EnterpriseProposal: React.FC = () => {
             Large Document Volume or Recurring Translation?
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed">
-            Get volume-tiered pricing, a dedicated project lead, and strict NDA-protected workflows. Custom proposal &amp; callback within 1 business hour.
+            Built for immigration law firms, corporate counsel, and organizations needing volume-tiered certified translations, RFE response translation, VRI &amp; OPI interpretation via PUL Global Partners, and strict NDA-protected workflows. Custom proposal &amp; callback within 1 business hour.
           </p>
 
           <ul className="space-y-3 pt-1">

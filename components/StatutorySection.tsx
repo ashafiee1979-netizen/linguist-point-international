@@ -8,9 +8,10 @@ import {
   SECTION_PADDING,
   SECTION_FOOTNOTE_GAP,
 } from "@/components/ui/SectionHeading";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
 
 interface StatutorySectionProps {
-  onOpenOrder: () => void;
+  onOpenOrder?: () => void;
 }
 
 const ORGANIZATIONS = [
@@ -77,15 +78,24 @@ const ORGANIZATIONS = [
 ];
 
 const COMPLIANCE_CHIPS = [
-  "USCIS (8 CFR 204.2 Compliant)",
+  "USCIS (8 CFR § 103.2(b)(3) Compliant)",
   "U.S. Dept of State & Consulates",
-  "WES & Academic Evaluation Boards",
+  "WES & NACES Evaluation Boards",
   "Federal & State Judicial Courts",
-  "State DMVs (Motor Vehicles)",
+  "Immigration Law Firms & RFE Response",
   "Complying with ATA & ISO 17100",
 ];
 
 export const StatutorySection: React.FC<StatutorySectionProps> = ({ onOpenOrder }) => {
+  const orderCtx = useOrderModalOptional();
+  const handleStartOrder = () => {
+    if (onOpenOrder) {
+      onOpenOrder();
+    } else {
+      orderCtx?.openOrder();
+    }
+  };
+
   return (
     <section className={`${SECTION_PADDING} bg-white border-y border-slate-200`} id="institutions">
       <div className="max-w-7xl mx-auto px-4">
@@ -113,12 +123,12 @@ export const StatutorySection: React.FC<StatutorySectionProps> = ({ onOpenOrder 
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                 {SITE.name} translates and certifies all foreign documents under strict adherence to{" "}
                 <strong className="text-slate-800">ATA Standards for Translation and Certification</strong>. Every document includes our corporate seal, accredited translator certification, and sworn Statement of Accuracy fulfilling{" "}
-                <strong className="text-slate-800">8 CFR 204.2(a)(1)(iii)</strong>.
+                <strong className="text-slate-800">8 CFR § 103.2(b)(3)</strong> (as well as 8 CFR § 204.2(a)(1)(iii) for family-based petitions), trusted by individual applicants and immigration law firms for initial filings and urgent RFE response translation.
               </p>
             </div>
           </div>
           <button
-            onClick={onOpenOrder}
+            onClick={handleStartOrder}
             className="w-full md:w-auto px-5 py-3 rounded-xl bg-[#002D62] text-white font-bold text-sm tracking-wide hover:bg-blue-900 transition-colors flex-shrink-0 inline-flex items-center justify-center gap-2 shadow-sm"
           >
             <BadgeCheck className="w-4 h-4" />
@@ -168,7 +178,7 @@ export const StatutorySection: React.FC<StatutorySectionProps> = ({ onOpenOrder 
           <p className="text-sm sm:text-base text-slate-600">
             Need your documents certified for USCIS, universities, courts, or government bodies?{" "}
             <button
-              onClick={onOpenOrder}
+              onClick={handleStartOrder}
               className="font-extrabold text-[#173d40] underline underline-offset-4 hover:text-[#f59e0b] transition-colors"
             >
               Start Order Now

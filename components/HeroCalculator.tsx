@@ -10,12 +10,13 @@ import type { OrderDraft } from "@/lib/order";
 import { Select } from "@/components/ui/Select";
 import { inputClass, labelClass } from "@/lib/ui";
 import { PaymentLogos } from "@/components/PaymentLogos";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
 
 interface HeroCalculatorProps {
-  onOpenOrder: (draft?: Partial<OrderDraft>) => void;
+  onOpenOrder?: (draft?: Partial<OrderDraft>) => void;
   /** Lets the pricing cards below switch the calculator into standard mode. */
-  serviceType: ServiceType;
-  onServiceTypeChange: (serviceType: ServiceType) => void;
+  serviceType?: ServiceType;
+  onServiceTypeChange?: (serviceType: ServiceType) => void;
   externalSourceLang?: string;
   externalTargetLang?: string;
   isHighlighted?: boolean;
@@ -31,14 +32,28 @@ const SLIDER_MAX = 25;
 
 export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   onOpenOrder,
-  serviceType,
+  serviceType: propServiceType,
   onServiceTypeChange,
   externalSourceLang,
   externalTargetLang,
-  isHighlighted = false,
+  isHighlighted: propIsHighlighted,
 }) => {
-  const [sourceLang, setSourceLang] = useState(externalSourceLang || "");
-  const [targetLang, setTargetLang] = useState(externalTargetLang || "English");
+  const orderCtx = useOrderModalOptional();
+  const serviceType = propServiceType ?? orderCtx?.serviceType ?? "certified";
+  const handleServiceTypeChange = onServiceTypeChange ?? orderCtx?.setServiceType ?? (() => {});
+  const resolvedExternalSource = externalSourceLang ?? orderCtx?.sourceLang;
+  const resolvedExternalTarget = externalTargetLang ?? orderCtx?.targetLang;
+  const isHighlighted = propIsHighlighted ?? orderCtx?.isOrderHighlighted ?? false;
+  const triggerOpenOrder = (draft?: Partial<OrderDraft>) => {
+    if (onOpenOrder) {
+      onOpenOrder(draft);
+    } else {
+      orderCtx?.openOrder(draft);
+    }
+  };
+
+  const [sourceLang, setSourceLang] = useState(resolvedExternalSource || "");
+  const [targetLang, setTargetLang] = useState(resolvedExternalTarget || "English");
   const [customSourceLang, setCustomSourceLang] = useState("");
   const [pageCount, setPageCount] = useState(1);
   const [wordCount, setWordCount] = useState(250);
@@ -47,16 +62,16 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   const [isHardCopy, setIsHardCopy] = useState(false);
 
   React.useEffect(() => {
-    if (externalSourceLang) {
-      setSourceLang(externalSourceLang);
+    if (resolvedExternalSource) {
+      setSourceLang(resolvedExternalSource);
     }
-  }, [externalSourceLang]);
+  }, [resolvedExternalSource]);
 
   React.useEffect(() => {
-    if (externalTargetLang) {
-      setTargetLang(externalTargetLang);
+    if (resolvedExternalTarget) {
+      setTargetLang(resolvedExternalTarget);
     }
-  }, [externalTargetLang]);
+  }, [resolvedExternalTarget]);
 
   const price = calculatePrice({
     serviceType,
@@ -74,7 +89,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
   };
 
   const handleStartOrder = () => {
-    onOpenOrder({
+    triggerOpenOrder({
       serviceType,
       sourceLang: sourceLang === "other" ? customSourceLang : sourceLang,
       targetLang,
@@ -136,7 +151,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
 
           <div className="flex flex-col sm:flex-row gap-3">
             <button
-              onClick={() => onOpenOrder({ serviceType })}
+              onClick={() => triggerOpenOrder({ serviceType })}
               className="bg-[#173d40] hover:bg-[#123032] text-white font-extrabold py-3.5 px-7 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md hover:shadow-lg active:scale-98 text-sm"
             >
               Start Your Order
@@ -209,7 +224,7 @@ export const HeroCalculator: React.FC<HeroCalculatorProps> = ({
                   <button
                     key={option.type}
                     type="button"
-                    onClick={() => onServiceTypeChange(option.type)}
+                    onClick={() => handleServiceTypeChange(option.type)}
                     aria-pressed={active}
                     className={`px-3 py-1.5 rounded-lg text-sm font-bold transition-all ${
                       active

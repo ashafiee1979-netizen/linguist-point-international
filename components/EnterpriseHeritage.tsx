@@ -60,7 +60,7 @@ export const EnterpriseHeritage: React.FC = () => {
                 PUL Global Partners
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Directing international public-sector partnerships, bilateral missions, and complex cross-border translation operations with strict regulatory oversight and NDA compliance.
+                Directing international public-sector partnerships, bilateral missions, VRI &amp; OPI interpretation, and complex cross-border translation operations with strict regulatory oversight and NDA compliance.
               </p>
             </div>
           </div>
@@ -83,7 +83,7 @@ export const EnterpriseHeritage: React.FC = () => {
                 PUL Consulting Services
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                Over 14 years of institutional management, capacity building, and mission-critical translation &amp; interpretation for top prime contractors and multilateral entities.
+                Over 14 years of institutional management, capacity building, and mission-critical document translation &amp; remote interpreting (VRI &amp; OPI interpretation) for immigration law firms, top prime contractors, and multilateral entities.
               </p>
             </div>
           </div>

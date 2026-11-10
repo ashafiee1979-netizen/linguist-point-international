@@ -8,9 +8,10 @@ import {
   SECTION_PADDING,
   SECTION_FOOTNOTE_GAP,
 } from "@/components/ui/SectionHeading";
+import { useOrderModalOptional } from "@/components/OrderExperienceContext";
 
 interface HowItWorksProps {
-  onOpenOrder: () => void;
+  onOpenOrder?: () => void;
 }
 
 const STEPS = [
@@ -32,6 +33,15 @@ const STEPS = [
 ];
 
 export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenOrder }) => {
+  const orderCtx = useOrderModalOptional();
+  const handleStartOrder = () => {
+    if (onOpenOrder) {
+      onOpenOrder();
+    } else {
+      orderCtx?.openOrder();
+    }
+  };
+
   return (
     <section className={`${SECTION_PADDING} bg-white border-b border-slate-200`} id="how-it-works">
       <div className="max-w-7xl mx-auto px-4">
@@ -75,7 +85,7 @@ export const HowItWorks: React.FC<HowItWorksProps> = ({ onOpenOrder }) => {
           <p className="text-sm sm:text-base text-slate-600">
             Ready to translate? Upload your files in 60 seconds and receive certified delivery within 24 hours.{" "}
             <button
-              onClick={onOpenOrder}
+              onClick={handleStartOrder}
               className="font-extrabold text-[#173d40] underline underline-offset-4 hover:text-[#f59e0b] transition-colors"
             >
               Start Order

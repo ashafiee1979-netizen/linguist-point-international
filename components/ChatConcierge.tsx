@@ -23,6 +23,7 @@ import {
 } from "@/lib/chat-knowledge";
 import type { OrderDraft } from "@/lib/order";
 import { PRICING } from "@/lib/pricing";
+import { trackChatOrderCtaClick } from "@/lib/analytics";
 
 interface ChatConciergeProps {
   onOpenOrder: (draft?: Partial<OrderDraft>) => void;
@@ -121,7 +122,7 @@ export const ChatConcierge: React.FC<ChatConciergeProps> = ({ onOpenOrder, onSel
       const fallbackMsg: ChatMessage = {
         id: `bot-${Date.now()}`,
         sender: "assistant",
-        text: `Yes! Every certified translation is **100% Guaranteed for USCIS Acceptance** under 8 CFR 204.2, prepared at **$${PRICING.pricePerPage.toFixed(2)}/page** with standard 24-hour turnaround.\n\nWe provide signed & stamped Certificates of Accuracy accepted by USCIS, courts, WES, and academic institutions worldwide.`,
+        text: `Yes! Every certified translation is **100% Guaranteed for USCIS Acceptance** under 8 CFR § 103.2(b)(3) (and 8 CFR § 204.2), prepared at **$${PRICING.pricePerPage.toFixed(2)}/page** with standard 24-hour turnaround.\n\nWe provide signed & stamped Certificates of Accuracy accepted by USCIS, courts, WES, and academic institutions worldwide.`,
         action: {
           type: "open_order",
           label: `Start Certified Order ($${PRICING.pricePerPage.toFixed(2)}/pg)`,
@@ -137,6 +138,11 @@ export const ChatConcierge: React.FC<ChatConciergeProps> = ({ onOpenOrder, onSel
 
   const handleActionClick = (action: ChatAction) => {
     if (action.type === "open_order" && action.payload) {
+      trackChatOrderCtaClick({
+        label: action.label,
+        serviceType: action.payload.serviceType,
+        sourceLanguage: action.payload.sourceLang,
+      });
       if (action.payload.sourceLang && onSelectLanguage) {
         onSelectLanguage(action.payload.sourceLang, action.payload.targetLang || "English");
       }

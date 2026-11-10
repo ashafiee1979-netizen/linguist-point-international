@@ -44,7 +44,7 @@ export const AUTOMATED_FAQS: AutomatedFaq[] = [
     shortLabel: "USCIS Acceptance Guarantee",
     icon: "🏛️",
     answer:
-      "Yes, 100% unconditionally guaranteed. Every certified translation strictly satisfies federal regulation 8 CFR 204.2(a)(1)(iii). Your documents include a signed and embossed Certificate of Translation Accuracy on official agency letterhead with ATA accreditation credentials. In the rare event of a clarification request, free revisions are provided within 12 hours, backed by our 100% full money-back guarantee.",
+      "Yes, 100% unconditionally guaranteed. Every certified translation strictly satisfies federal regulation 8 CFR § 103.2(b)(3) (as well as 8 CFR § 204.2(a)(1)(iii) for family petitions). Your documents include a signed and embossed Certificate of Translation Accuracy on official agency letterhead with ATA accreditation credentials. For urgent USCIS Request for Evidence filings, RFE response translation revisions are provided free within 12 hours, backed by our 100% full money-back guarantee.",
     action: {
       type: "open_order",
       label: `Order USCIS Certified Translation ($${PRICING.pricePerPage.toFixed(2)}/pg)`,
@@ -86,7 +86,7 @@ export const AUTOMATED_FAQS: AutomatedFaq[] = [
     shortLabel: "Notary vs Certification",
     icon: "🔏",
     answer:
-      `Under federal regulation 8 CFR 204.2, USCIS does not require translations to be notarized—a signed & stamped Certificate of Accuracy is 100% sufficient. However, notarization is required by judicial courts, foreign consulates, apostille authorities, and certain state DMVs. We provide optional digital notary seals for +$${PRICING.notarizationFee.toFixed(2)}.`,
+      `Under federal regulation 8 CFR § 103.2(b)(3) (and 8 CFR § 204.2), USCIS does not require translations to be notarized—a signed & stamped Certificate of Accuracy is 100% sufficient. However, notarization is required by judicial courts, foreign consulates, apostille authorities, and certain state DMVs. We provide optional digital notary seals for +$${PRICING.notarizationFee.toFixed(2)}.`,
     action: {
       type: "open_order",
       label: "Order Notarized Translation",
@@ -130,7 +130,7 @@ Your objective is to provide instant, reassuring answers to clients and convert 
 Key Facts & Policies:
 1. Certified Translation: $${PRICING.pricePerPage.toFixed(2)} per page (up to 250 words per page).
 2. Standard Translation: $${PRICING.pricePerWord.toFixed(2)} per word ($${PRICING.standardMinimum.toFixed(2)} minimum).
-3. 100% Acceptance Guarantee: Unconditionally accepted by USCIS (8 CFR 204.2 compliant), U.S. Dept of State, Federal & State Courts, WES, Academic Institutions, and Embassies worldwide. If USCIS rejects for translation issues, 100% full refund + free expedited revision within 12 hours.
+3. 100% Acceptance Guarantee: Unconditionally accepted by USCIS (compliant with 8 CFR § 103.2(b)(3) and 8 CFR § 204.2(a)(1)(iii)), U.S. Dept of State, Federal & State Courts, WES, Academic Institutions, and Embassies worldwide. Includes rapid RFE response translation and 100% full refund + free expedited revision within 12 hours if ever rejected due to translation issues.
 4. Turnaround Time: Standard delivery in 24 hours. 12-Hour Priority Express Rush available for +$${PRICING.rushFee.toFixed(2)}.
 5. Optional Add-ons:
    - 12-Hour Priority Rush: +$${PRICING.rushFee.toFixed(2)}
@@ -188,7 +188,7 @@ export function generateLocalAssistantResponse(userPrompt: string): { text: stri
     q.includes("accepted")
   ) {
     return {
-      text: `Yes, unconditionally! All our certified translations are **100% Guaranteed for USCIS Acceptance** under federal regulation **8 CFR 204.2(a)(1)(iii)**.\n\nEvery order includes a signed and embossed Certificate of Translation Accuracy on official agency letterhead with ATA credentials. In the rare event of a clarification request, revisions are completed free within 12 hours. We back this with a **100% full money-back guarantee**.`,
+      text: `Yes, unconditionally! All our certified translations are **100% Guaranteed for USCIS Acceptance** under federal regulation **8 CFR § 103.2(b)(3)** (and 8 CFR § 204.2(a)(1)(iii) for family petitions).\n\nEvery order includes a signed and embossed Certificate of Translation Accuracy on official agency letterhead with ATA credentials. We also handle urgent RFE response translation within 12 hours and back every file with a **100% full money-back guarantee**.`,
       action: {
         type: "open_order",
         label: `Start USCIS Certified Order ($${PRICING.pricePerPage.toFixed(2)}/pg)`,
