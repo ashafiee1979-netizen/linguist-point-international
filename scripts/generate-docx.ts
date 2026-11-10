@@ -8,12 +8,21 @@ import {
   TableRow,
   TableCell,
   WidthType,
-  BorderStyle,
   AlignmentType,
   ShadingType,
 } from "docx";
 import * as fs from "fs";
 import * as path from "path";
+
+function bullet(label: string, text: string): Paragraph {
+  return new Paragraph({
+    children: [
+      new TextRun({ text: `• ${label}: `, bold: true }),
+      new TextRun(text),
+    ],
+    spacing: { after: 100 },
+  });
+}
 
 async function generate() {
   const doc = new Document({
@@ -21,7 +30,6 @@ async function generate() {
       {
         properties: {},
         children: [
-          // Title
           new Paragraph({
             text: "Linguist Point International",
             heading: HeadingLevel.TITLE,
@@ -29,46 +37,45 @@ async function generate() {
             spacing: { after: 120 },
           }),
           new Paragraph({
-            text: "Production Launch & Custom Domain Deployment Plan",
+            text: "Business & Technical Production Launch Roadmap",
             heading: HeadingLevel.HEADING_1,
             alignment: AlignmentType.CENTER,
-            spacing: { after: 300 },
+            spacing: { after: 200 },
           }),
           new Paragraph({
             children: [
               new TextRun({
-                text: "Date: September 28, 2026 | Document Status: Approved | Target: Live Production",
+                text: "Updated: November 10, 2026 | Verified QA: 232/232 HTTP Checks & 27/27 Tests Passing | Target: Live Custom Domain",
                 italics: true,
                 color: "555555",
               }),
             ],
             alignment: AlignmentType.CENTER,
-            spacing: { after: 400 },
+            spacing: { after: 360 },
           }),
 
-          // Executive Summary
+          // 1. Readiness Assessment
           new Paragraph({
-            text: "1. Executive Summary & Readiness Assessment",
+            text: "1. Executive Readiness Matrix",
             heading: HeadingLevel.HEADING_2,
-            spacing: { before: 200, after: 150 },
+            spacing: { before: 200, after: 140 },
           }),
           new Paragraph({
             children: [
               new TextRun(
-                "This document outlines the complete operational roadmap to launch Linguist Point International onto a custom domain (e.g., linguistpoint.com or www.linguistpoint.com) and begin receiving live translation orders and enterprise RFPs."
+                "This roadmap combines the technical deployment steps and business/operational readiness requirements to launch Linguist Point International publicly on your custom domain (linguistpoint.com) and scale paid customer acquisition."
               ),
             ],
-            spacing: { after: 200 },
+            spacing: { after: 180 },
           }),
 
-          // Table
           new Table({
             width: { size: 100, type: WidthType.PERCENTAGE },
             rows: [
               new TableRow({
                 children: [
                   new TableCell({
-                    children: [new Paragraph({ children: [new TextRun({ text: "Component", bold: true, color: "FFFFFF" })] })],
+                    children: [new Paragraph({ children: [new TextRun({ text: "Workstream", bold: true, color: "FFFFFF" })] })],
                     shading: { type: ShadingType.CLEAR, fill: "0F172A" },
                   }),
                   new TableCell({
@@ -76,152 +83,162 @@ async function generate() {
                     shading: { type: ShadingType.CLEAR, fill: "0F172A" },
                   }),
                   new TableCell({
-                    children: [new Paragraph({ children: [new TextRun({ text: "Readiness Details", bold: true, color: "FFFFFF" })] })],
+                    children: [new Paragraph({ children: [new TextRun({ text: "Readiness Summary", bold: true, color: "FFFFFF" })] })],
                     shading: { type: ShadingType.CLEAR, fill: "0F172A" },
                   }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Frontend UI & Mobile")] }),
+                  new TableCell({ children: [new Paragraph("Frontend, Mobile & iPad UX")] }),
                   new TableCell({ children: [new Paragraph("100% Complete")] }),
-                  new TableCell({ children: [new Paragraph("Aligned for mobile (360px-430px), iPad (768px-1024px), and desktop.")] }),
+                  new TableCell({ children: [new Paragraph("SSR homepage, 100dvh order modal, safe-area insets, and 16px iOS zoom guard verified.")] }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Pricing Engine")] }),
+                  new TableCell({ children: [new Paragraph("SEO, Schema & Ad Pages")] }),
                   new TableCell({ children: [new Paragraph("100% Complete")] }),
-                  new TableCell({ children: [new Paragraph("Certified ($19.95/page) and standard ($0.08/word) with exact turnaround rules.")] }),
+                  new TableCell({ children: [new Paragraph("12 indexable routes (USCIS, WES, Law Firms, 7 Languages), JSON-LD schemas, and sitemap.xml.")] }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Order Intake API")] }),
-                  new TableCell({ children: [new Paragraph("Ready")] }),
-                  new TableCell({ children: [new Paragraph("Accepts multipart document uploads, calculates rates, generates LP-XXXXXX IDs.")] }),
+                  new TableCell({ children: [new Paragraph("Regulatory Copy & Tracking")] }),
+                  new TableCell({ children: [new Paragraph("100% Complete")] }),
+                  new TableCell({ children: [new Paragraph("8 CFR 103.2(b)(3) citations, RFE/VRI/OPI keywords, GA4 & Google Ads conversion funnel hooks.")] }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Security & Moderation")] }),
-                  new TableCell({ children: [new Paragraph("Hardened")] }),
-                  new TableCell({ children: [new Paragraph("API key protection, trusted proxy rate-limiting, and RFC email validation.")] }),
+                  new TableCell({ children: [new Paragraph("QA & Security Verification")] }),
+                  new TableCell({ children: [new Paragraph("Passing (100%)")] }),
+                  new TableCell({ children: [new Paragraph("232/232 live HTTP/SEO/API checks, 27/27 unit tests, 21/21 Next.js routes built cleanly.")] }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Automated Tests")] }),
-                  new TableCell({ children: [new Paragraph("27/27 Passing")] }),
-                  new TableCell({ children: [new Paragraph("Zero failures; Next.js 14 production build succeeds cleanly.")] }),
+                  new TableCell({ children: [new Paragraph("Hosting, DNS & PostgreSQL")] }),
+                  new TableCell({ children: [new Paragraph("Launch Action")] }),
+                  new TableCell({ children: [new Paragraph("Connect Vercel, point DNS A/CNAME + SPF/DKIM/DMARC, and configure managed PostgreSQL.")] }),
                 ],
               }),
               new TableRow({
                 children: [
-                  new TableCell({ children: [new Paragraph("Domain & Hosting")] }),
-                  new TableCell({ children: [new Paragraph("Ready to Link")] }),
-                  new TableCell({ children: [new Paragraph("Connect GitHub repo to Vercel and point DNS A/CNAME records.")] }),
+                  new TableCell({ children: [new Paragraph("File Storage, Email & Payments")] }),
+                  new TableCell({ children: [new Paragraph("Launch Action")] }),
+                  new TableCell({ children: [new Paragraph("Configure S3/R2 or Resend file dispatch to intake@, plus live Stripe invoice/checkout links.")] }),
+                ],
+              }),
+              new TableRow({
+                children: [
+                  new TableCell({ children: [new Paragraph("Business Ops, Legal & Ads")] }),
+                  new TableCell({ children: [new Paragraph("Business Action")] }),
+                  new TableCell({ children: [new Paragraph("Publish /terms, /privacy, /guarantee pages; finalize translator/notary SOPs and Wave 1 Ads.")] }),
                 ],
               }),
             ],
           }),
 
-          // Phase 1
+          // Part I: Technical Launch
           new Paragraph({
-            text: "2. Step-by-Step Deployment Roadmap",
+            text: "2. Part I: Technical Website Launch Plan",
             heading: HeadingLevel.HEADING_2,
-            spacing: { before: 400, after: 150 },
-          }),
-          new Paragraph({
-            text: "Phase 1: Deploy to Vercel (Recommended)",
-            heading: HeadingLevel.HEADING_3,
-            spacing: { before: 150, after: 100 },
-          }),
-          new Paragraph({
-            children: [
-              new TextRun({ text: "1. Log In: ", bold: true }),
-              new TextRun("Navigate to vercel.com and sign in with GitHub account (ashafiee1979-netizen).\n"),
-              new TextRun({ text: "2. Import Project: ", bold: true }),
-              new TextRun("Select repository 'linguist-point-international'.\n"),
-              new TextRun({ text: "3. Environment Variables: ", bold: true }),
-              new TextRun("Add ADMIN_API_KEY (choose a secure secret password) and NODE_ENV=production.\n"),
-              new TextRun({ text: "4. Deploy: ", bold: true }),
-              new TextRun("Click Deploy. The system generates an immediate preview URL within 90 seconds."),
-            ],
-            spacing: { after: 200 },
+            spacing: { before: 360, after: 140 },
           }),
 
-          // Phase 2
           new Paragraph({
-            text: "Phase 2: Custom Domain & DNS Setup",
+            text: "Phase T1: Cloud Hosting, Custom Domain & DNS Setup",
             heading: HeadingLevel.HEADING_3,
-            spacing: { before: 150, after: 100 },
+            spacing: { before: 120, after: 80 },
           }),
+          bullet("Vercel Hosting", "Link GitHub repo ashafiee1979-netizen/linguist-point-international (branch main) to Vercel."),
+          bullet("Domain DNS", "Configure A record (@ -> 76.76.21.21) and CNAME record (www -> cname.vercel-dns.com) with automatic Let's Encrypt HTTPS and canonical domain redirect."),
+          bullet("Email Deliverability DNS", "Configure MX, SPF, DKIM, and DMARC records for support@ and intake@ mailboxes so client quotes and invoices never trigger spam filters."),
+
           new Paragraph({
-            children: [
-              new TextRun({ text: "1. Add Domain in Vercel: ", bold: true }),
-              new TextRun("Under Project Settings -> Domains, enter your domain name (e.g., linguistpoint.com and www.linguistpoint.com).\n"),
-              new TextRun({ text: "2. Configure DNS Records: ", bold: true }),
-              new TextRun("Log into your domain registrar (GoDaddy, Namecheap, Cloudflare, etc.) and add:\n"),
-              new TextRun("   • Type A | Host: @ | Value: 76.76.21.21\n"),
-              new TextRun("   • Type CNAME | Host: www | Value: cname.vercel-dns.com\n"),
-              new TextRun({ text: "3. Automatic SSL: ", bold: true }),
-              new TextRun("Vercel automatically provisions and renews a free Let's Encrypt HTTPS certificate."),
-            ],
-            spacing: { after: 200 },
+            text: "Phase T2: Production Environment Variables & Database Persistence",
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 140, after: 80 },
+          }),
+          bullet("Required Core Vars", "Set NEXT_PUBLIC_APP_URL=https://linguistpoint.com, ADMIN_API_KEY (strong secret), NODE_ENV=production, and ENABLE_TEST_ORDERS=false."),
+          bullet("PostgreSQL (DATABASE_URL)", "Provision managed PostgreSQL on Neon.tech or Supabase and execute 'npx prisma db push' so orders, verified reviews, and RFPs persist permanently."),
+          bullet("Analytics & Optional AI", "Set NEXT_PUBLIC_GA_ID and NEXT_PUBLIC_GOOGLE_ADS_ID to activate gtag funnel tracking; optionally set OPENAI_API_KEY for LLM chat concierge replies."),
+
+          new Paragraph({
+            text: "Phase T3: Durable Document Storage, Notifications & Scale Guard",
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 140, after: 80 },
+          }),
+          bullet("Durable Uploads", "Replace ephemeral serverless local disk writes (.data/uploads/) with private Cloudflare R2 / AWS S3 object storage or encrypted email attachment dispatch via Resend to intake@linguistpoint.com."),
+          bullet("Automated Customer Receipts & Stripe", "Send instant LP-XXXXXX confirmation emails to applicants and pair staff review with live Stripe payment links or Checkout sessions."),
+          bullet("Distributed Rate Limiter", "Migrate lib/rate-limit.ts from process-local memory to Upstash Redis when scaling across serverless instances."),
+
+          new Paragraph({
+            text: "Phase T4: Search Console Indexing & Conversion Testing",
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 140, after: 80 },
+          }),
+          bullet("Google Search Console", "Verify domain ownership and submit https://linguistpoint.com/sitemap.xml (covers all 12 public routes)."),
+          bullet("Rich Results & Funnel QA", "Validate ProfessionalService / Service / FAQPage schemas and verify begin_checkout, order_submitted, rfp_submitted, and chat_order_cta_click in GA4 DebugView."),
+
+          // Part II: Business Launch
+          new Paragraph({
+            text: "3. Part II: Business, Operations & Go-To-Market Plan",
+            heading: HeadingLevel.HEADING_2,
+            spacing: { before: 360, after: 140 },
           }),
 
-          // Phase 3
           new Paragraph({
-            text: "Phase 3: Production Database & File Storage",
+            text: "B1. Corporate Communications, Legal Policies & Trust",
             heading: HeadingLevel.HEADING_3,
-            spacing: { before: 150, after: 100 },
+            spacing: { before: 120, after: 80 },
           }),
-          new Paragraph({
-            children: [
-              new TextRun(
-                "Because serverless functions have ephemeral local disks, real production order storage should be connected to a managed cloud database:\n"
-              ),
-              new TextRun({ text: "• PostgreSQL Database: ", bold: true }),
-              new TextRun("Create a free Postgres database on Neon.tech or Supabase.com and add DATABASE_URL to Vercel environment variables.\n"),
-              new TextRun({ text: "• Document Intake Dispatch: ", bold: true }),
-              new TextRun("Directly email customer uploaded documents to intake@linguistpoint.com via Resend or save them to an AWS S3/Cloudflare R2 bucket."),
-            ],
-            spacing: { after: 200 },
-          }),
+          bullet("Live Desk & Phones", "Activate mailboxes for support@linguistpoint.com and intake@linguistpoint.com plus call routing on +1 (800) 770-2305 (Account Services Ext. 2). Consider WhatsApp Business click-to-chat escalation in the concierge."),
+          bullet("Standalone Legal Pages", "Publish dedicated /terms, /privacy (HIPAA/GDPR retention & purge policy), and /guarantee pages linked from the footer before scaling ad spend."),
+          bullet("Insurance & Accreditation", "Confirm E&O / Professional Liability insurance explicitly covers Linguist Point International alongside parent entities (PUL Global Partners / PUL Consulting Services) and verify ATA Member #274892 standing."),
 
-          // Phase 4
           new Paragraph({
-            text: "Phase 4: Notifications & Payment Collection",
+            text: "B2. Fulfillment SOP, Quality Control & Notary Logistics",
             heading: HeadingLevel.HEADING_3,
-            spacing: { before: 150, after: 100 },
+            spacing: { before: 140, after: 80 },
           }),
+          bullet("1-2 Hour Intake Triage", "Inspect legibility, verify reverse-side stamps/apostilles, confirm 250 words/page count, and validate passport spelling for right-to-left scripts before invoicing."),
+          bullet("Dual-Linguist Certification", "Maintain standby native linguists + proofreaders across Persian (Farsi), Dari, Pashto, Urdu, Arabic, Ukrainian, and Spanish for 24h standard and 12h Express Rush / USCIS RFE deadlines."),
+          bullet("Notary & Hard Copy Mail", "Maintain commissioned Notary Public (or RON e-notary) and USPS Priority Mail / FedEx shipping workflows for notarized (+$19.95) and wet-ink (+$12.50) add-ons."),
+
           new Paragraph({
-            children: [
-              new TextRun({ text: "• Customer & Staff Notifications: ", bold: true }),
-              new TextRun("Send an instant confirmation email with LP-XXXXXX reference number to the client and notify intake staff.\n"),
-              new TextRun({ text: "• Payment Processing: ", bold: true }),
-              new TextRun("Staff verifies page count and sends an official Stripe invoice, or enables direct in-app Stripe Checkout."),
-            ],
-            spacing: { after: 200 },
+            text: "B3. Pricing Margins & Immigration Law Firm Billing",
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 140, after: 80 },
           }),
+          bullet("Unit Economics", "Track per-order translator payouts and Stripe fees (2.9% + $0.30) on single-page $19.95 retail orders, bundles, and LPGLOBAL20 promo orders."),
+          bullet("Net-30 Controls", "Require a signed Master Services Agreement (MSA) and AP contact verification before extending consolidated Net-30 invoicing to immigration law firms."),
+
+          new Paragraph({
+            text: "B4. Phased Google Ads & Organic Rollout",
+            heading: HeadingLevel.HEADING_3,
+            spacing: { before: 140, after: 80 },
+          }),
+          bullet("Wave 1 — Low-CPC Language Corridors", "Target exact/phrase search terms directly to /languages/persian-farsi, /languages/dari, /languages/pashto, /languages/urdu, /languages/arabic, and /languages/ukrainian."),
+          bullet("Wave 2 — Intent Service Pages", "Target USCIS birth/marriage/RFE terms to /uscis-certified-translation, WES/ECE transcript terms to /wes-academic-translation, and Spanish queries with tight CPA caps."),
+          bullet("Wave 3 — Law Firm B2B & Review Flywheel", "Outreach to immigration attorneys to /immigration-law-firms (RFE SLA, Net-30, VRI/OPI interpreting via PUL), plus automated 24h post-delivery emails inviting verified reviews with LP-XXXXXX order codes."),
 
           // Checklist
           new Paragraph({
-            text: "3. Pre-Launch Verification Checklist",
+            text: "4. Master Pre-Launch Checklist",
             heading: HeadingLevel.HEADING_2,
-            spacing: { before: 300, after: 150 },
+            spacing: { before: 300, after: 140 },
           }),
           new Paragraph({
             children: [
-              new TextRun("[X] TypeScript validation: 0 errors\n"),
-              new TextRun("[X] 27 system tests passing\n"),
-              new TextRun("[X] Mobile & iPad responsive layouts verified\n"),
-              new TextRun("[X] Robots.txt and Sitemap.xml generated\n"),
-              new TextRun("[ ] Link GitHub repo to Vercel hosting\n"),
-              new TextRun("[ ] Point DNS A and CNAME records at domain registrar\n"),
-              new TextRun("[ ] Set ADMIN_API_KEY environment variable\n"),
-              new TextRun("[ ] Place test order on live custom domain"),
+              new TextRun("[X] TypeScript typecheck (0 errors), 27/27 automated tests, 232/232 live HTTP QA checks\n"),
+              new TextRun("[X] 12 SSR/SSG SEO & Google Ads landing pages + JSON-LD schemas + sitemap.xml\n"),
+              new TextRun("[ ] Deploy to Vercel & point DNS (A, CNAME, MX, SPF, DKIM, DMARC)\n"),
+              new TextRun("[ ] Set NEXT_PUBLIC_APP_URL, ADMIN_API_KEY, DATABASE_URL, NEXT_PUBLIC_GA_ID, NEXT_PUBLIC_GOOGLE_ADS_ID\n"),
+              new TextRun("[ ] Wire S3/R2 or Resend file delivery + Stripe payment links\n"),
+              new TextRun("[ ] Publish standalone /terms, /privacy, and /guarantee pages\n"),
+              new TextRun("[ ] Place end-to-end live test order on custom domain before launching Wave 1 Ads"),
             ],
             spacing: { after: 200 },
           }),
@@ -231,9 +248,12 @@ async function generate() {
   });
 
   const buffer = await Packer.toBuffer(doc);
-  const outPath = path.join(process.cwd(), "Linguist_Point_Implementation_Plan.docx");
-  fs.writeFileSync(outPath, buffer);
-  console.log("Successfully generated:", outPath);
+  const rootOutPath = path.join(process.cwd(), "Linguist_Point_Implementation_Plan.docx");
+  const docsOutPath = path.join(process.cwd(), "docs", "Linguist_Point_Implementation_Plan.docx");
+  fs.writeFileSync(rootOutPath, buffer);
+  fs.writeFileSync(docsOutPath, buffer);
+  console.log("Successfully generated:", rootOutPath);
+  console.log("Successfully generated:", docsOutPath);
 }
 
 generate().catch(console.error);
