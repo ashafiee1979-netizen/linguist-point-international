@@ -96,6 +96,12 @@ const globalForStore = globalThis as unknown as { __linguistReviewStore?: Global
 if (!globalForStore.__linguistReviewStore) {
   const persisted = loadPersistedStore();
   if (persisted) {
+    const existingIds = new Set(persisted.reviews.map((r) => r.id));
+    const missingSamples = INITIAL_REVIEWS.filter((r) => !existingIds.has(r.id));
+    if (missingSamples.length > 0) {
+      persisted.reviews = [...persisted.reviews, ...missingSamples];
+      saveStoreToDisk(persisted);
+    }
     globalForStore.__linguistReviewStore = persisted;
   } else {
     globalForStore.__linguistReviewStore = {
